@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Сайт с плавающими элементами и модальными окнами</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="faviconmodal.ico">
+    </head>
+    <body>
+            <nav class="sticky-navigation">
+                <br>
+                <br>
+                <a href="#about">О проекте</a>
+                <a href="#features">Фичи</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#contact">Контакты</a>
+                <br>
+                <br>
+            </nav>
+        <main>
+            <h1 class="animated-title"> Добро пожаловать!</h1>
+            <br>
+            <br>
+         <section id="about" class="section-about">
+                 <h2>🚀 Об этом проекте</h2>
+                 <br>
+                  <p>Добро пожаловать в интерактивную демонстрацию возможностей современного CSS! 
+                    Этот проект создан чтобы показать, как с помощью каскадных таблиц стилей 
+                    можно создавать динамичные и привлекательные пользовательские интерфейсы.</p>
+    
+                  <p>Здесь вы увидите практическое применение продвинутых техник вёрстки, 
+                    которые используются в реальных коммерческих проектах.</p>
+                    <br>
+                   <button class="open-modal">Узнать больше</button>
+         </section>
+         <br>
+         <br>
+         <section id="features">
+             <h2>⭐ Ключевые возможности</h2>
+             <div class="feature-cards">
+             <div class="card">Sticky навигация</div>
+             <div class="card">Плавающий чат</div>
+             <div class="card">Модальные окна</div>
+             <div class="card">Кнопка "Наверх"</div>
+            </div>
+         </section>
+         <br>
+         <br>
+         <section id="gallery">
+             <h2>📸 Галерея эффектов</h2>
+             <div class="gallery">
+             <!-- Эффект трансформации -->
+             <div class="effect-card">
+             <div class="transform-demo">Hover me!</div>
+             <p>Transform: rotate и scale эффекты!</p>
+             </div>
+    
+             <!-- Эффект тени -->
+             <div class="effect-card">
+             <div class="shadow-demo">Shadow</div>
+             <p>Box-shadow эффекты</p>
+              </div>
+    
+             <!-- Эффект градиента -->
+             <div class="effect-card">
+             <div class="gradient-demo">Gradient</div>
+              <p>CSS градиенты</p>
+             </div>
+             </div>
+         </section>
+         <br>
+         <br>
+         <section>
+             <h2 class="contact-font">📞 Контакты </h2>
+             <form class="contact-form">
+             <input type="text" placeholder="Ваше имя">
+             <br>
+             <input type="email" placeholder="Ваш email">
+             <textarea placeholder="  Сообщение" class="text-area"></textarea>
+             <button type="submit">Отправить форму!</button>
+             </form>
+         </section>
+         </main>
+         
+        <!-- Плавающие элементы -->
+     <button class="scroll-top">↑ Наверх</button>
+    
+     <!-- Модальное окно -->
+     <div class="modal">
+         <div class="modal-content">
+            <h2><strong> Это модальное окно</strong></h2>
+             <h2>🛠 Технологии проекта</h2>
+              <p>Этот проект создан с использованием современных веб-технологий:</p>
+             <ul class="modal-list">
+                  <li>✅ <strong>HTML5</strong> - семантическая разметка</li>
+                 <li>✅ <strong>CSS3</strong> - Flexbox, Grid, анимации</li>
+                  <li>✅ <strong>Position</strong> - sticky, fixed, absolute</li>
+                   <li>✅ <strong>JavaScript</strong> - интерактивность</li>
+                  <li>✅ <strong>Git</strong> - контроль версий</li>
+              </ul>
+            <button class="close-modal-button">Закрыть модальное окно</button>
+         </div>
+     </div>
+     <script src="script.js"></script>
+    </body>
+</html>
