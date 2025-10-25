@@ -3,12 +3,15 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 main {
     padding: 40px 20px;
 }
+
 h2 {
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
@@ -17,6 +20,7 @@ body {
     min-height: 200vh;
     overflow-x: hidden;
 }
+
 section {
     margin: 60px 0;
     padding: 40px;
@@ -24,6 +28,8 @@ section {
     border-radius: 15px;
     box-shadow: 0 5px 25px rgba(0,0,0,0.1);
 }
+
+/* ===== АДАПТИВНАЯ НАВИГАЦИЯ ===== */
 .sticky-navigation {
     display: flex;
     justify-content: center;
@@ -32,31 +38,139 @@ section {
     position: sticky;
     top: 0;
     background: white;
-    padding: 15px 0;
+    padding: 15px 20px;
     box-shadow: 0 2px 20px rgba(0,0,0,0.1);
     z-index: 1000;
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+    gap: 10px;
 }
+
 .sticky-navigation a {
     color: black;
-    padding: 20px;
-    font-size: 28px;
-    margin: 0 12px;
+    padding: 15px 20px;
+    font-size: clamp(16px, 4vw, 28px); /* Адаптивный размер шрифта */
     text-decoration: none;
     background: #eeee01;
     font-weight: 500;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
     border-radius: 12px;
-    border-color:#667eea;
+    border: 2px solid #667eea;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
 }
+
 .sticky-navigation a:hover {
     color: #667eea;
+    transform: translateY(-2px);
 }
+
+/* ===== АДАПТИВНЫЕ КАРТОЧКИ ===== */
+.feature-cards {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    font-size: clamp(16px, 3vw, 24px); /* Адаптивный размер */
+}
+
+.card {
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    flex: 1 1 300px; /* Гибкая ширина */
+    max-width: 400px;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* ===== ГАЛЕРЕЯ ===== */
+.gallery {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.effect-card {
+    text-align: center;
+    width: clamp(120px, 25vw, 150px); /* Адаптивная ширина */
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* ===== ФОРМА ===== */
+.contact-form {
+    max-width: min(500px, 90vw); /* Ограничение по ширине */
+    margin: 30px auto;
+    padding: clamp(20px, 5vw, 40px); /* Адаптивные отступы */
+    background: linear-gradient(135deg, #e5c9a4 0%, #eeee01 100%);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    font-family: 'Arial', sans-serif;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: clamp(12px, 3vw, 16px) 20px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: clamp(14px, 3vw, 16px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО ===== */
+.modal-content {
+    background: white;
+    padding: clamp(20px, 5vw, 40px);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    max-width: min(500px, 90vw);
+    width: 90%;
+    text-align: center;
+    position: relative;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.3s ease;
+    margin: 20px;
+}
+
+/* ===== АНИМИРОВАННЫЙ ЗАГОЛОВОК ===== */
+.animated-title {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    margin: 0 auto;
+    padding: 15px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    animation: titleBounce 1.2s ease-out;
+    left: 0; /* Убираем фиксированное позиционирование */
+}
+
+/* ===== КНОПКА НАВЕРХ ===== */
 .scroll-top {
     position: fixed;
-    bottom: 30px;
-    left: 30px;
+    bottom: 20px;
+    right: 20px;
+    left: auto; /* Меняем позицию для мобильных */
     padding: 12px 20px;
     background: #667eea;
     color: white;
@@ -66,29 +180,147 @@ section {
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     transition: all 0.3s ease;
     z-index: 1001;
+    font-size: clamp(14px, 3vw, 16px);
 }
-.scroll-top:hover {
-    background: #764ba2;
-    transform: translateY(-3px);
+
+/* ===== МЕДИА-ЗАПРОСЫ ===== */
+
+/* Планшеты (768px и меньше) */
+@media (max-width: 768px) {
+    main {
+        padding: 20px 15px;
+    }
+    
+    section {
+        margin: 40px 0;
+        padding: 25px 20px;
+    }
+    
+    .sticky-navigation {
+        padding: 12px 15px;
+    }
+    
+    .sticky-navigation a {
+        padding: 12px 15px;
+        font-size: 18px;
+        min-width: 100px;
+    }
+    
+    .feature-cards {
+        gap: 15px;
+    }
+    
+    .card {
+        flex: 1 1 250px;
+        padding: 15px;
+    }
+    
+    .animated-title {
+        width: 95%;
+        padding: 12px;
+    }
 }
-.animated-title {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    position: relative;
-    left: 30px;
-    top: 20px;
-    width: 90%;
-    max-width: 400px;
-    display: flex;
-    margin: 0 auto;
-    padding: 10px;
-    text-align: center;
-    justify-content: center;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
-    animation: titleBounce 1.2s ease-out;
+
+/* Мобильные телефоны (480px и меньше) */
+@media (max-width: 480px) {
+    body {
+        min-height: 150vh;
+    }
+    
+    main {
+        padding: 15px 10px;
+    }
+    
+    section {
+        margin: 30px 0;
+        padding: 20px 15px;
+    }
+    
+    .sticky-navigation {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+    }
+    
+    .sticky-navigation a {
+        width: 100%;
+        min-width: auto;
+        font-size: 16px;
+        padding: 10px;
+    }
+    
+    .feature-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .card {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .gallery {
+        gap: 15px;
+    }
+    
+    .effect-card {
+        width: 45%; /* Две карточки в ряд */
+        min-width: 120px;
+    }
+    
+    .contact-form {
+        margin: 20px auto;
+        padding: 20px 15px;
+    }
+    
+    .scroll-top {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 16px;
+    }
+    
+    .open-modal {
+        padding: 15px;
+        font-size: 18px;
+        width: 100%;
+    }
 }
+
+/* Очень маленькие экраны (320px и меньше) */
+@media (max-width: 320px) {
+    .sticky-navigation a {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+    
+    .effect-card {
+        width: 100%; /* Одна карточка в ряд */
+    }
+    
+    .contact-form {
+        padding: 15px 10px;
+    }
+    
+    .modal-content {
+        margin: 10px;
+        padding: 20px 15px;
+    }
+}
+
+/* Большие экраны (1200px и больше) */
+@media (min-width: 1200px) {
+    main {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .feature-cards {
+        gap: 30px;
+    }
+}
+
+/* ===== АНИМАЦИИ (остаются без изменений) ===== */
 @keyframes titleBounce {
     0% {
         transform: translateY(-100px);
@@ -105,36 +337,8 @@ section {
         opacity: 1;
     }
 }
-.feature-cards {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    font-size: 24px;
-}
-.card {
-  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
-  background: white;
-  border-radius: 10px;
-  padding: 20px;
-  text-align: center;
-  transition: all 0.3s ease;
-}
-.card:hover {
-    transform: translateY(-5px) scale(1.1);
-}
-.gallery {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-.effect-card {
-    text-align: center;
-    width: 150px;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-}
+
+/* Остальные стили без изменений */
 .transform-demo, .gradient-demo, .shadow-demo {
     width: 100px;
     height: 100px;
@@ -145,71 +349,37 @@ section {
     border-radius: 10px;
     transition: all 0.3s ease;
 }
+
 .transform-demo {
     background: #667eea;
     color: white;
 }
+
 .transform-demo:hover {
     transform: rotate(15deg) scale(1.1);
 }
-.contact-form {
-    max-width: 500px;
-    margin: 30px auto;
-    padding: 40px;
-    background: linear-gradient(135deg, #e5c9a4 0%, #eeee01 100%);
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-    font-family: 'Arial', sans-serif;
+
+.gradient-demo {
+    background: linear-gradient(130deg, #667eea, #25D366);
+    border-radius: 10px;
+    border: 1px solid #ddd;
 }
 
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 16px 20px;
-    margin-bottom: 20px;
-    border: none;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.9);
-    font-size: 16px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+.gradient-demo:hover {
+    background: linear-gradient(130deg, #25D366, #667eea);
+    transform: scale(1.1);
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-    outline: none;
+.shadow-demo {
     background: white;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.contact-form input::placeholder,
-.contact-form textarea::placeholder {
-    color: #666;
-    font-style: italic;
-}
-
-.text-area {
-    min-height: 120px;
-    resize: vertical;
-    font-family: 'Arial', sans-serif;
-    line-height: 1.5;
-}
-
-.contact-form button {
-    width: 100%;
-    padding: 16px;
-    background: #3e5afd;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
+    color: black;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
     transition: all 0.3s ease;
-    box-shadow: 0 6px 20px rgba(162, 200, 235, 0.4);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+}
+
+.shadow-demo:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transform: translateY(-5px);
 }
 
 .contact-form button:hover {
@@ -218,127 +388,19 @@ section {
     box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
 }
 
-.contact-form button:active {
-    transform: translateY(-1px);
-}
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border: 2px solid #667eea;
-}
-.text-area {
-    display: block;
-    width: 100%;
-    padding: 12px;
-}
-.gradient-demo {
-    background: linear-gradient( 130deg, #667eea, #25D366);
-    border-radius: 10px;
-    border: 1px solid #ddd;
-}
-.gradient-demo:hover {
-    background: linear-gradient(130deg, #25D366, #667eea); /* инвертируем градиент */
-    transform: scale(1.1);
-}
-.shadow-demo {
-    background: white;
-    color: black;
-    box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
-    transition: all 0.3s ease;
-}
-.shadow-demo:hover {
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-    transform: translateY(-5px);
-}
-.effect-card p {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    line-height: 1.6;
-}
-.section-about {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    font-size: 20px;
-}
-.open-modal {
-    padding: 20px;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    font-size: 24px;
-    color: #333;
-    border-radius: 12px;
-    border: 1px solid #333;
-    transition: all 0.3s ease;
-    background-color:#e5c9a4;
-}
-.open-modal:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(90deg, #667eea, #764ba2)
-}
-.modal {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 2000;
-}
-.modal-content {
-    background: white;
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-    max-width: 500px;
-    width: 90%;
-    text-align: center;
-    position: relative;
-    /* Добавляем анимационные свойства */
-    transform: scale(0.8);
-    opacity: 0;
-    transition: all 0.3s ease;
-}
-
 .modal.show .modal-content {
     transform: scale(1);
     opacity: 1;
-}
-.close-modal-button {
-    padding: 10px 20px;
-    background: #667eea;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 20px;
-    transition: all 0.3s ease;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; 
 }
 
 .close-modal-button:hover {
     background: #764ba2;
     transform: translateY(-2px);
 }
-ul {
-    list-style-type: none;
-    display: inline-block;
-    padding: 5px;
-    border: 2px solid #333;
-    border-radius: 5px;
-    text-align: center;
-    box-shadow: 0, 3px, 5px, rgba(0,0,0,0.1);
-}
+
 li::before {
     content: "➤ "; 
     color: #e74c3c;
     font-weight: bold;
     margin-right: 10px;
-}
-.contact-font {
-    font-style:italic;
 }
